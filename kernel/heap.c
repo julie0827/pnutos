@@ -17,14 +17,14 @@ struct heap_block {
   struct heap_block *next;
 };
 
-/* Unmapped heap range */
+/* Gap descriptor */
 struct heap_gap {
   uintptr_t start;
   uintptr_t end;
   struct heap_gap *next;
 };
 
-/* Page header tracking the number of used heap_gap slots */
+/* Page header tracking the number of used gap descriptor slots */
 struct heap_gap_page {
   size_t used;
 };
@@ -35,8 +35,8 @@ static const size_t min_block_size = metadata_size + HEAP_ALIGNMENT;
 static struct heap_block *free_list;
 static uintptr_t heap_end = HEAP_VIRT_START;
 
-static struct heap_gap *gap_list;      // List of unmapped heap ranges
-static struct heap_gap *free_gap_list; // List of unused heap_gap slots
+static struct heap_gap *gap_list;      // List of active gap descriptors
+static struct heap_gap *free_gap_list; // List of unused gap descriptors
 
 static uintptr_t heap_block_end(const struct heap_block *block) {
   return (uintptr_t)block + metadata_size + block->size;

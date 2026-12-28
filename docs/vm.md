@@ -78,7 +78,43 @@ The guard page immediately below the kernel stack is intentionally left unmapped
 
 ### Heap Mappings
 
-TODO
+Physical pages from the physical page allocator are mapped into the heap region as needed.
+
+Each physical page backing the heap has two virtual mappings: its existing direct mapping and a heap mapping.
+
+```text
+Virtual Address                 Physical Address
+
+Direct-mapped address  ----+
+                           +--> Physical address
+Heap virtual address   ----+
+```
+
+Both mappings provide access to the same physical memory.
+
+Unlike direct mappings, heap mappings do not use a fixed offset between virtual and physical addresses. The heap allocator manages virtual addresses within the heap region independently of the physical addresses of the backing pages. Contiguous virtual pages can therefore be backed by non-contiguous physical pages.
+
+```text
+Virtual Pages           Physical Pages
+
+                        +------------+
+                        |   Page 0   |
++------------+          +------------+
+|   Page 0   |--------->|   Page 1   |
++------------+          +------------+
+|   Page 1   |------+   |   Page 2   |
++------------+      |   +------------+
+|   Page 2   |---+  +-->|   Page 3   |
++------------+   |      +------------+
+                 |      |   Page 4   |
+                 |      +------------+
+                 +----->|   Page 5   |
+                        +------------+
+```
+
+Heap mappings use 4 KiB pages with read and write permissions.
+
+When physical pages are reclaimed from the heap, their heap mappings are removed and the physical pages are returned to the physical page allocator.
 
 ### MMIO Mappings
 
@@ -123,7 +159,7 @@ To allow execution to continue after address translation is enabled, the kernel 
 Temporary identity mappings are created only for the regions needed during the higher-half transition.
 
 ```text
-Virtual Address                 Physical Address
+Virtual Address                   Physical Address
 
 Identity-mapped address  ----+
                              +--> Physical address

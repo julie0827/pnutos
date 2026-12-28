@@ -44,7 +44,7 @@ x = ceil(N / (PAGE_SIZE * 8 + 1))
 
 ## Free List
 
-Free pages are maintained as a singly linked list. Each free page stores a pointer to the next free page at the beginning of the page.
+Free pages are maintained in a singly linked list. Each free page stores a pointer to the next free page at the beginning of the page.
 
 ```text
         Free page       Free page               Free page
