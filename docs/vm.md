@@ -8,8 +8,10 @@ PnutOS uses Sv39 address translation and runs the kernel in the higher half of t
 - Virtual address width: 39 bits
 - Kernel space start address: `0xFFFFFFC000000000`
 - Kernel virtual offset: `0xFFFFFFBF80000000`
-- Heap virtual start address: `0xFFFFFFC800000000`
-- Heap virtual end address: `0xFFFFFFD000000000` (exclusive)
+- Kernel heap virtual start address: `0xFFFFFFC800000000`
+- Kernel heap virtual end address: `0xFFFFFFD000000000` (exclusive)
+- Kernel stack virtual start address: `0xFFFFFFD000000000`
+- Kernel stack virtual end address: `0xFFFFFFD040000000` (exclusive)
 - MMIO virtual base address: `0xFFFFFFE000000000`
 
 ## Virtual Address Space Layout
@@ -18,9 +20,9 @@ Sv39 provides a 39-bit virtual address space. Bits 63–39 of a virtual address 
 
 PnutOS reserves the lower half for user space and the higher half for kernel space.
 
-Within kernel space, the lowest 64 GiB is reserved for RAM mappings and the upper 128 GiB for MMIO mappings. The remaining 64 GiB is reserved for future use.
+Within kernel space, the lowest 65 GiB is reserved for RAM mappings and the upper 128 GiB for MMIO mappings. The remaining 63 GiB is reserved for future use.
 
-Within the RAM region, the lower 32 GiB is reserved for direct mappings and the upper 32 GiB for the kernel heap.
+Within the RAM region, the lowest 32 GiB is reserved for direct mappings, the next 32 GiB for the kernel heap, and the next 1 GiB for kernel stacks.
 
 ```text
 0xFFFFFFFFFFFFFFFF  +------------------------+       --+
@@ -28,12 +30,15 @@ Within the RAM region, the lower 32 GiB is reserved for direct mappings and the 
                     |        128 GiB         |         |
 0xFFFFFFE000000000  +------------------------+         |
                     |        Reserved        |         |
-                    |         64 GiB         |         |
-0xFFFFFFD000000000  +------------------------+  --+    +-- Kernel Space
-                    |      Heap Region       |    |    |    (256 GiB)
-                    |         32 GiB         |    |    |
-0xFFFFFFC800000000  +------------------------+    +----+-- RAM Region
-                    |  Direct-mapped Region  |    |    |    (64 GiB)
+                    |         63 GiB         |         |
+0xFFFFFFD040000000  +------------------------+  --+    |
+                    |      Stack Region      |    |    +-- Kernel Space
+                    |          1 GiB         |    |    |    (256 GiB)
+0xFFFFFFD000000000  +------------------------+    |    |
+                    |      Heap Region       |    +----+-- RAM Region
+                    |         32 GiB         |    |    |    (65 GiB)
+0xFFFFFFC800000000  +------------------------+    |    |
+                    |  Direct-mapped Region  |    |    |
                     |         32 GiB         |    |    |
 0xFFFFFFC000000000  +------------------------+  --+  --+
                     |                        |
@@ -53,7 +58,7 @@ The kernel maps RAM and MMIO into separate regions of the higher-half virtual ad
 
 ### Direct-mapped RAM Mappings
 
-The kernel image, kernel stack, and physical page allocator are mapped into the direct-mapped region of kernel space.
+The kernel image, statically reserved kernel stack, and physical page allocator are mapped into the direct-mapped region of kernel space.
 
 The direct-mapped virtual address of a physical RAM address is calculated using:
 
@@ -74,7 +79,7 @@ The following table lists the direct-mapped RAM regions and their permissions.
 
 The machine-mode region is left unmapped because M-mode accesses memory using physical addresses without address translation.
 
-The guard page immediately below the kernel stack is intentionally left unmapped to detect stack overflows. Accessing the guard page causes a page fault.
+The guard page immediately below the statically reserved kernel stack is intentionally left unmapped to detect stack overflows. Accessing the guard page causes a page fault.
 
 ### Heap Mappings
 
@@ -115,6 +120,10 @@ Virtual Pages           Physical Pages
 Heap mappings use 4 KiB pages with read and write permissions.
 
 When physical pages are reclaimed from the heap, their heap mappings are removed and the physical pages are returned to the physical page allocator.
+
+### Stack Mappings
+
+TODO
 
 ### MMIO Mappings
 

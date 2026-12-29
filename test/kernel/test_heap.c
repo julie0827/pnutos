@@ -116,8 +116,8 @@ static void test_heap_multi_page() {
   uintptr_t vaddr = (uintptr_t)block;
 
   KASSERT(vaddr % alignof(max_align_t) == 0);
-  KASSERT(vaddr >= HEAP_VIRT_START);
-  KASSERT(vaddr + size <= HEAP_VIRT_END);
+  KASSERT(vaddr >= KERNEL_HEAP_VIRT_START);
+  KASSERT(vaddr + size <= KERNEL_HEAP_VIRT_END);
 
   bool noncontiguous = false;
 

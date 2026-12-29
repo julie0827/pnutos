@@ -43,7 +43,7 @@ static void vm_higher_half_map_ram(page_table_t *root, uintptr_t start, uintptr_
                                    pte_t flags) {
   if (end < start) panic("Invalid mapping range");
 
-  if (start < (uintptr_t)kernel_start || end > HEAP_VIRT_START - KERNEL_VIRT_OFFSET)
+  if (start < (uintptr_t)kernel_start || end > KERNEL_HEAP_VIRT_START - KERNEL_VIRT_OFFSET)
     panic("Higher-half RAM mapping out of bounds");
 
   uintptr_t vaddr = start + KERNEL_VIRT_OFFSET;

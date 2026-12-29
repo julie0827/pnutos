@@ -17,6 +17,20 @@ int strcmp(const char *s1, const char *s2) {
   return (unsigned char)*s1 - (unsigned char)*s2;
 }
 
+char *strncpy(char *dest, const char *src, size_t count) {
+  size_t i = 0;
+
+  for (; i < count && src[i]; i++) {
+    dest[i] = src[i];
+  }
+
+  for (; i < count; i++) {
+    dest[i] = '\0';
+  }
+
+  return dest;
+}
+
 void *memset(void *ptr, int val, size_t count) {
   unsigned char *bytes = ptr;
 

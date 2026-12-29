@@ -33,7 +33,7 @@ static const size_t metadata_size = sizeof(struct heap_block);
 static const size_t min_block_size = metadata_size + HEAP_ALIGNMENT;
 
 static struct heap_block *free_list;
-static uintptr_t heap_end = HEAP_VIRT_START;
+static uintptr_t heap_end = KERNEL_HEAP_VIRT_START;
 
 static struct heap_gap *gap_list;      // List of active gap descriptors
 static struct heap_gap *free_gap_list; // List of unused gap descriptors
@@ -297,7 +297,7 @@ static bool heap_map_range(uintptr_t start, size_t size) {
 }
 
 static bool heap_grow() {
-  if (HEAP_VIRT_END - heap_end < PAGE_SIZE) return false;
+  if (KERNEL_HEAP_VIRT_END - heap_end < PAGE_SIZE) return false;
 
   void *page = page_alloc();
 

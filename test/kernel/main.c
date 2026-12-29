@@ -40,16 +40,24 @@
   test_run("page", test_page);
 #endif
 
+#if TEST_ALL || TEST_PAGE_TABLE
+  test_run("page table", test_page_table);
+#endif
+
 #if TEST_ALL || TEST_HEAP
   test_run("heap", test_heap);
 #endif
 
-#if TEST_ALL || TEST_TIMER
-  test_run("timer", test_timer);
+#if TEST_ALL || TEST_STACK
+  test_run("stack", test_stack);
 #endif
 
-#if TEST_ALL || TEST_PAGE_TABLE
-  test_run("page table", test_page_table);
+#if TEST_ALL || TEST_TASK
+  test_run("task", test_task);
+#endif
+
+#if TEST_ALL || TEST_TIMER
+  test_run("timer", test_timer);
 #endif
 
   banner_success("All tests passed!");

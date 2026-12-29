@@ -16,10 +16,10 @@ static void test_strlen() {
 }
 
 static void test_strcmp() {
-  KASSERT(strcmp("", "") == 0);
-  KASSERT(strcmp("a", "a") == 0);
-  KASSERT(strcmp("hello", "hello") == 0);
-  KASSERT(strcmp("hello\0world", "hello") == 0);
+  KASSERT(!strcmp("", ""));
+  KASSERT(!strcmp("a", "a"));
+  KASSERT(!strcmp("hello", "hello"));
+  KASSERT(!strcmp("hello\0world", "hello"));
 
   KASSERT(strcmp("", "abc") < 0);
   KASSERT(strcmp("abc", "abd") < 0);
@@ -30,6 +30,25 @@ static void test_strcmp() {
   KASSERT(strcmp("abd", "abc") > 0);
   KASSERT(strcmp("abcd", "abc") > 0);
   KASSERT(strcmp("hello\n", "hello") > 0);
+}
+
+static void test_strncpy() {
+  char buf[6];
+
+  KASSERT(strncpy(buf, "hello", 6) == buf);
+  KASSERT(!strcmp(buf, "hello"));
+
+  strncpy(buf, "abcde", 3);
+  KASSERT(!strcmp(buf, "abclo"));
+
+  strncpy(buf, "hi", 6);
+  KASSERT(!strcmp(buf, "hi"));
+  KASSERT(buf[3] == '\0');
+  KASSERT(buf[4] == '\0');
+  KASSERT(buf[5] == '\0');
+
+  strncpy(buf, "", 0);
+  KASSERT(!strcmp(buf, "hi"));
 }
 
 static void assert_filled(const uint8_t *buf, uint8_t val, size_t len) {
@@ -66,5 +85,6 @@ static void test_memset() {
 void test_string() {
   test_strlen();
   test_strcmp();
+  test_strncpy();
   test_memset();
 }

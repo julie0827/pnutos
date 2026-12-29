@@ -13,17 +13,17 @@ The kernel heap provides dynamic memory allocation within kernel space.
 ## Heap Layout
 
 ```text
-HEAP_VIRT_START         heap_end           HEAP_VIRT_END
-       |                    |                    |
-       v                    v                    v
-       +--------------------+--------------------+
-       |     Heap range     |    Unused space    |
-       +--------------------+--------------------+
+KERNEL_HEAP_VIRT_START     heap_end       KERNEL_HEAP_VIRT_END
+          |                    |                    |
+          v                    v                    v
+          +--------------------+--------------------+
+          |     Heap range     |    Unused space    |
+          +--------------------+--------------------+
 ```
 
-The heap region extends from `HEAP_VIRT_START` to `HEAP_VIRT_END`.
+The heap region extends from `KERNEL_HEAP_VIRT_START` to `KERNEL_HEAP_VIRT_END`.
 
-`heap_end` marks the exclusive end of the current heap range. It is initially set to `HEAP_VIRT_START` and changes as the heap grows and shrinks.
+`heap_end` marks the exclusive end of the current heap range. It is initially set to `KERNEL_HEAP_VIRT_START` and changes as the heap grows and shrinks.
 
 ## Heap Block
 
@@ -191,7 +191,7 @@ If the free gap list is empty when a gap descriptor is needed, a new gap page is
 ## Example Heap Layout
 
 ```text
-HEAP_VIRT_START                                                        heap_end          HEAP_VIRT_END
+KERNEL_HEAP_VIRT_START                                                 heap_end      KERNEL_HEAP_VIRT_END
 |                                                                          |                   |
 v                                                                          v                   v
      Page 1         Page 2         Page 3         Page 4         Page 5             ...
@@ -267,8 +267,6 @@ After mapping and merging:
 ----+-------+-----------------------------------------------+--------------+-------+----
 ... | Alloc |                     Free                      |     Gap      | Alloc | ...
 ----+-------+-----------------------------------------------+--------------+-------+----
-            |                                               |
-            +----------------- Free block ------------------+
 ```
 
 ### Growing the Heap
@@ -281,7 +279,7 @@ The newly mapped page is inserted into the free list as a free block and merged 
 
 The heap then searches the free list again.
 
-The heap cannot grow beyond `HEAP_VIRT_END`.
+The heap cannot grow beyond `KERNEL_HEAP_VIRT_END`.
 
 Before growing:
 
@@ -292,6 +290,8 @@ Before growing:
 ----+-------------+----------+---------------------------------------
 ... |    Alloc    |   Free   |            Unused space            ...
 ----+-------------+----------+---------------------------------------
+                             |--------------|
+                                  1 page
 ```
 
 After growing:
@@ -346,9 +346,9 @@ Before reclamation:
 ```text
                 1 page         1 page
            |--------------|--------------|
-----+------+-----------------------------+--------+----
+----+---------------------------------------------+----
 ... |                    Free                     | ...
-----+------+-----------------------------+--------+----
+----+---------------------------------------------+----
            |                             |
            +----- Reclaimable range -----+
 ```

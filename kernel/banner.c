@@ -7,7 +7,7 @@
 
 #include <stddef.h>
 
-#define BANNER_WIDTH 71
+#define BANNER_WIDTH 74
 
 #define TITLE_COLOR ANSI_CYAN
 #define SECTION_COLOR ANSI_BLUE

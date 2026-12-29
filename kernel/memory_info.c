@@ -14,7 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define MEMORY_LABEL_WIDTH 17
+#define MEMORY_LABEL_WIDTH 20
 #define MEMORY_INDENT 2
 
 struct memory_size {
@@ -91,8 +91,8 @@ static void memory_print_phys_info() {
       {".rodata", linker_paddr(rodata_start), linker_paddr(rodata_end), {}, 1},
       {".data", linker_paddr(data_start), linker_paddr(data_end), {}, 1},
       {".bss", linker_paddr(bss_start), linker_paddr(bss_end), {}, 1},
-      {"guard", linker_paddr(guard_start), linker_paddr(guard_end), {}, 0},
-      {"stack", linker_paddr(stack_bottom), linker_paddr(stack_top), {}, 0},
+      {"kernel stack guard", linker_paddr(guard_start), linker_paddr(guard_end), {}, 0},
+      {"kernel stack", linker_paddr(stack_bottom), linker_paddr(stack_top), {}, 0},
       {"page allocator", page_get_bitmap_start(), page_get_pool_end(), {}, 0},
       {"bitmap", page_get_bitmap_start(), page_get_pool_start(), {}, 1},
       {"page pool", page_get_pool_start(), page_get_pool_end(), {}, 1},
@@ -112,11 +112,12 @@ static void memory_print_virt_info() {
       {".rodata", (uintptr_t)rodata_start, (uintptr_t)rodata_end, {}, 1},
       {".data", (uintptr_t)data_start, (uintptr_t)data_end, {}, 1},
       {".bss", (uintptr_t)bss_start, (uintptr_t)bss_end, {}, 1},
-      {"stack", (uintptr_t)stack_bottom, (uintptr_t)stack_top, {}, 0},
+      {"kernel stack", (uintptr_t)stack_bottom, (uintptr_t)stack_top, {}, 0},
       {"page allocator", bitmap_start, pool_end, {}, 0},
       {"bitmap", bitmap_start, pool_start, {}, 1},
       {"page pool", pool_start, pool_end, {}, 1},
-      {"heap", HEAP_VIRT_START, HEAP_VIRT_END, {}, 0},
+      {"kernel heap region", KERNEL_HEAP_VIRT_START, KERNEL_HEAP_VIRT_END, {}, 0},
+      {"kernel stack region", KERNEL_STACK_VIRT_START, KERNEL_STACK_VIRT_END, {}, 0},
   };
 
   memory_print_regions(regions, ARRAY_SIZE(regions));
