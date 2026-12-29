@@ -18,4 +18,5 @@
 #define TEST_HEAP 0
 #define TEST_STACK 0
 #define TEST_TASK 0
+#define TEST_CONTEXT 0
 #define TEST_TIMER 0

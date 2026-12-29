@@ -25,4 +25,5 @@ void test_page_table();
 void test_heap();
 void test_stack();
 void test_task();
+void test_context();
 void test_timer();

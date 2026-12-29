@@ -43,8 +43,13 @@ SRCS_C := $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c))
 
 OBJS := $(SRCS_S:%.S=$(BUILD)/%.o) $(SRCS_C:%.c=$(BUILD)/%.o)
 
-TEST_SRCS := $(wildcard test/*.c) $(foreach dir,$(SRC_DIRS),$(wildcard test/$(dir)/*.c))
-TEST_OBJS := $(filter-out $(BUILD)/kernel/main.o,$(OBJS)) $(TEST_SRCS:%.c=$(BUILD)/%.o)
+TEST_SRCS_S := $(wildcard test/*.S) $(foreach dir,$(SRC_DIRS),$(wildcard test/$(dir)/*.S))
+TEST_SRCS_C := $(wildcard test/*.c) $(foreach dir,$(SRC_DIRS),$(wildcard test/$(dir)/*.c))
+
+TEST_OBJS := \
+	$(filter-out $(BUILD)/kernel/main.o,$(OBJS)) \
+	$(TEST_SRCS_S:%.S=$(BUILD)/%.o) \
+	$(TEST_SRCS_C:%.c=$(BUILD)/%.o)
 
 DEPS := $(sort $(OBJS:.o=.d) $(TEST_OBJS:.o=.d)) $(LDSCRIPT).d
 

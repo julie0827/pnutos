@@ -56,6 +56,10 @@
   test_run("task", test_task);
 #endif
 
+#if TEST_ALL || TEST_CONTEXT
+  test_run("context", test_context);
+#endif
+
 #if TEST_ALL || TEST_TIMER
   test_run("timer", test_timer);
 #endif
