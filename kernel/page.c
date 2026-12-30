@@ -51,8 +51,6 @@ void page_init() {
     page->next = free_list;
     free_list = page;
     free_page_count++;
-
-    bitmap_set(bitmap, page_index(page));
   }
 }
 
@@ -64,7 +62,7 @@ void *page_alloc() {
   free_list = page->next;
   free_page_count--;
 
-  bitmap_clear(bitmap, page_index(page));
+  bitmap_set(bitmap, page_index(page));
   memset(page, 0, PAGE_SIZE);
 
   return page;
@@ -81,7 +79,7 @@ static bool page_is_valid(void *ptr) {
 }
 
 static bool page_is_free(void *ptr) {
-  return bitmap_test(bitmap, page_index(ptr));
+  return !bitmap_test(bitmap, page_index(ptr));
 }
 
 void page_free(void *ptr) {
@@ -94,7 +92,7 @@ void page_free(void *ptr) {
   free_list = page;
   free_page_count++;
 
-  bitmap_set(bitmap, page_index(page));
+  bitmap_clear(bitmap, page_index(page));
 }
 
 void page_rebase() {

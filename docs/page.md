@@ -8,14 +8,14 @@ The physical page allocator manages allocatable physical pages in a region calle
 
 ## Memory Layout
 
-The bitmap starts at the page-aligned top of the kernel stack and occupies a whole number of pages. The page pool occupies the remaining whole pages of RAM after the bitmap.
+A bitmap starts at the page-aligned top of the kernel stack and occupies a whole number of pages. The page pool occupies the remaining whole pages of RAM after the bitmap.
 
 ## Bitmap
 
 The bitmap tracks whether each page in the page pool is free or allocated. Each page is represented by one bit in the bitmap.
 
-- `0` - allocated
-- `1` - free
+- `0` - free
+- `1` - allocated
 
 ### Bitmap Page Count
 
