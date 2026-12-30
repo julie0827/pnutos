@@ -88,10 +88,10 @@ Physical pages from the physical page allocator are mapped into the heap region 
 Each physical page backing the heap has two virtual mappings: its existing direct mapping and a heap mapping.
 
 ```text
-Virtual Address                 Physical Address
+Virtual Address                  Physical Address
 
 Direct-mapped address  ----+
-                           +--> Physical address
+                           +-->  Physical address
 Heap virtual address   ----+
 ```
 
@@ -123,7 +123,23 @@ When physical pages are reclaimed from the heap, their heap mappings are removed
 
 ### Stack Mappings
 
-TODO
+Physical pages from the physical page allocator are mapped into the stack region as needed.
+
+Each physical page backing a kernel stack has two virtual mappings: its existing direct mapping and a stack mapping.
+
+```text
+Virtual Address                  Physical Address
+
+Direct-mapped address  ----+
+                           +-->  Physical address
+Stack virtual address  ----+
+```
+
+Like heap mappings, stack mappings do not use a fixed offset between virtual and physical addresses. Contiguous virtual pages can therefore be backed by non-contiguous physical pages.
+
+Stack mappings use 4 KiB pages with read and write permissions. The guard page immediately below each stack is left unmapped to detect stack overflows.
+
+When a kernel stack is freed, its stack mappings are removed and the physical pages are returned to the physical page allocator.
 
 ### MMIO Mappings
 
@@ -168,10 +184,10 @@ To allow execution to continue after address translation is enabled, the kernel 
 Temporary identity mappings are created only for the regions needed during the higher-half transition.
 
 ```text
-Virtual Address                   Physical Address
+Virtual Address                    Physical Address
 
 Identity-mapped address  ----+
-                             +--> Physical address
+                             +-->  Physical address
 Higher-half address      ----+
 ```
 
