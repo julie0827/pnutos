@@ -5,11 +5,11 @@ PnutOS runs on QEMU's RISC-V `virt` machine, which provides a 16550A-compatible 
 ## Configuration
 
 - Base address: `0x10000000`
-- UART clock: `3,686,400 Hz`
-- Baud rate: `115200`
-- Baud divisor: `2`
-- Serial format: `8N1`
-- RX buffer size: `128 bytes`
+- UART clock: 3,686,400 Hz
+- Baud rate: 115200
+- Baud divisor: 2
+- Serial format: 8N1
+- RX buffer size: 128 bytes
 
 ## Registers
 

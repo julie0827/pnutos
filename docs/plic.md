@@ -6,9 +6,9 @@ PnutOS uses the RISC-V Platform-Level Interrupt Controller (PLIC) to handle exte
 
 - Base address: `0x0C000000`
 - Context: Hart 0 Supervisor mode
-- UART interrupt ID: `10`
-- UART priority: `1`
-- Priority threshold: `0`
+- UART interrupt ID: 10
+- UART priority: 1
+- Priority threshold: 0
 
 ## Interrupt Flow
 

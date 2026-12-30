@@ -13,8 +13,8 @@ pnut>
 - Line-based input
 - Backspace support
 - Whitespace-separated arguments
-- Maximum input length: `LINE_MAX` (`128`)
-- Maximum arguments: `ARGV_MAX` (`16`)
+- Maximum input length: `LINE_MAX` (128)
+- Maximum arguments: `ARGV_MAX` (16)
 
 ## Commands
 

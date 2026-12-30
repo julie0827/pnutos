@@ -4,7 +4,7 @@ PnutOS uses the RISC-V hardware timer for periodic interrupts and timekeeping. T
 
 ## Configuration
 
-- Timer interrupt interval: `10 ms`
+- Timer interrupt interval: 10 ms
 
 ## Timer Interrupts
 

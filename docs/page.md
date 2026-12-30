@@ -4,7 +4,7 @@ The physical page allocator manages allocatable physical pages in a region calle
 
 ## Configuration
 
-- Page size: `4096` bytes (4 KiB)
+- Page size: 4 KiB
 
 ## Memory Layout
 

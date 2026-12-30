@@ -4,12 +4,12 @@ PnutOS uses Sv39, a RISC-V virtual memory mode with a 39-bit virtual address spa
 
 ## Configuration
 
-- Page size: `4096` bytes (4 KiB)
-- Page table levels: `3`
-- Entries per page table: `512`
-- Page table entry size: `8` bytes
-- VPN bits per level: `9`
-- Page offset bits: `12`
+- Page size: 4 KiB
+- Page table levels: 3
+- Entries per page table: 512
+- Page table entry size: 8 bytes
+- VPN bits per level: 9
+- Page offset bits: 12
 
 ### Supported Page Sizes
 
